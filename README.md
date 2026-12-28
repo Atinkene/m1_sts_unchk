@@ -77,3 +77,4 @@ Répétez une fois, puis attendez 5 minutes : l'IA ne répète pas une même ale
 - L'IA est entraînée sur des journaux fabriqués. Elle rate une attaque très lente, voir `ia/entrainer.py`.
 - `secrets.env` et `cles/` ne doivent jamais être déposés dans le dépôt de code (`.gitignore` les exclut).
 # m1_sts_unchk
+# m1_sts_unchk
