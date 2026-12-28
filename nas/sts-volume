@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Journalise toutes les 15 s les octets ecrits et lus dans les jeux de donnees de l'hopital."""
+import glob, syslog, time
+
+def compteurs():
+    ecrit = lu = 0
+    for f in glob.glob("/proc/spl/kstat/zfs/coffre/objset-*"):
+        try:
+            v = {l.split()[0]: l.split()[2] for l in open(f).read().splitlines()[2:] if len(l.split()) == 3}
+        except OSError:
+            continue
+        if v.get("dataset_name", "").startswith("coffre/hopital"):
+            ecrit += int(v["nwritten"]); lu += int(v["nread"])
+    return ecrit, lu
+
+syslog.openlog("sts-volume", 0, syslog.LOG_LOCAL5)
+avant = compteurs()
+while True:
+    time.sleep(15)
+    apres = compteurs()
+    syslog.syslog(syslog.LOG_NOTICE, "ecrit=%d lu=%d" % tuple(max(0, a - b) for a, b in zip(apres, avant)))
+    avant = apres

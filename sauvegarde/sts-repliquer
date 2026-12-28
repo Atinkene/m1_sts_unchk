@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Va chercher sur le NAS un nouveau snapshot, en incremental des que possible.
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+CIBLE=sauvegarde/hopital
+distant() { ssh -i /root/.ssh/replication -o StrictHostKeyChecking=accept-new -o BatchMode=yes replic@10.10.50.10 "$@"; }
+exec 9>/run/sts-replication.lock; flock -n 9 || { echo "copie deja en cours"; exit 0; }
+
+base=$(zfs list -H -t snapshot -d 1 -o name -s creation $CIBLE 2>/dev/null | tail -1 | cut -d@ -f2 || true)
+nom=$(distant snapshot)
+debut=$(date +%s.%N)
+# Sans -F : un snapshot supprime sur le NAS reste present dans la sauvegarde.
+distant envoyer "$nom" $base | zfs receive -u -o readonly=on -x mountpoint $CIBLE
+zfs list "$CIBLE@$nom" >/dev/null
+distant confirmer "$nom"
+printf 'copie de %s (base : %s) en %.1f s\n' "$nom" "${base:-complete}" "$(echo "$(date +%s.%N) $debut" | awk '{print $1-$2}')"
+
+# Conservation propre a la sauvegarde : 672 copies, soit 7 jours. Suspendue si l'IA a gele les copies.
+if [ ! -e /var/lib/sts/gel ]; then
+  zfs list -H -t snapshot -d 1 -o name -s creation $CIBLE | head -n -672 | while read -r s; do zfs destroy -r "$s" || true; done
+fi

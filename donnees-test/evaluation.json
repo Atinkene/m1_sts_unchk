@@ -1,0 +1,52 @@
+{
+  "fenetres": {
+    "entrainement": 8881,
+    "validation": 2965,
+    "test_normales": 2940,
+    "test_attaques": 160
+  },
+  "seuils": {
+    "acces": 0.6397,
+    "fichiers": 0.697
+  },
+  "isolation_forest": {
+    "precision": 0.98,
+    "rappel": 0.6,
+    "f1": 0.744,
+    "faux_positifs": 2,
+    "faux_negatifs": 64,
+    "rappel_par_scenario": {
+      "connexions_lentes": 0.4,
+      "connexions_rapides": 1.0,
+      "rancongiciel_lent": 0.0,
+      "rancongiciel_rapide": 1.0
+    },
+    "auc": 0.98
+  },
+  "isolation_forest_sans_bruit": {
+    "precision": 0.952,
+    "rappel": 0.25,
+    "f1": 0.396,
+    "faux_positifs": 2,
+    "faux_negatifs": 120,
+    "rappel_par_scenario": {
+      "connexions_lentes": 0.0,
+      "connexions_rapides": 0.0,
+      "rancongiciel_lent": 0.0,
+      "rancongiciel_rapide": 1.0
+    }
+  },
+  "regles_fixes": {
+    "precision": 1.0,
+    "rappel": 0.5,
+    "f1": 0.667,
+    "faux_positifs": 0,
+    "faux_negatifs": 80,
+    "rappel_par_scenario": {
+      "connexions_lentes": 0.0,
+      "connexions_rapides": 1.0,
+      "rancongiciel_lent": 0.0,
+      "rancongiciel_rapide": 1.0
+    }
+  }
+}

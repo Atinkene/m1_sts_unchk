@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Prend un snapshot de l'ensemble de l'hopital et garde les 48 derniers.
+# Le dernier snapshot recopie par la sauvegarde n'est jamais supprime : il sert de base a la copie suivante.
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+nom="auto-$(date +%Y%m%d-%H%M%S)"
+zfs snapshot -r "coffre/hopital@$nom"
+logger -t sts-snapshot "cree=$nom"
+base=$(cat /var/lib/sts/derniere-replication 2>/dev/null || true)
+zfs list -H -t snapshot -d 1 -o name -s creation coffre/hopital | cut -d@ -f2 | grep '^auto-' | head -n -48 |
+while read -r s; do [ "$s" = "$base" ] || zfs destroy -r "coffre/hopital@$s"; done
+echo "$nom"

@@ -1,0 +1,9 @@
+# Fichiers sensibles et commandes ZFS
+-w /root/cles/ -p rwa -k cle_chiffrement
+-w /etc/samba/ -p wa -k conf_samba
+-w /etc/ssh/sshd_config.d/ -p wa -k conf_ssh
+-w /etc/passwd -p wa -k comptes
+-w /etc/group -p wa -k comptes
+-w /etc/sudoers.d/ -p wa -k sudo
+-a always,exit -F path=/usr/sbin/zfs -F perm=x -F auid>=1000 -F auid!=unset -k commande_zfs
+-a always,exit -F path=/usr/sbin/zpool -F perm=x -F auid>=1000 -F auid!=unset -k commande_zfs

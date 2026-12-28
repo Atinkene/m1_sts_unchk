@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 620" width="1160" height="620" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="fn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker><marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+<rect width="1160" height="620" fill="#fff"/>
+<text x="30" y="40" font-size="22" font-weight="bold" fill="#0f172a">Schéma réseau de la maquette</text>
+<rect x="30" y="70" width="1100" height="515" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/><text x="44" y="95" font-size="15" font-weight="bold" fill="#475569">PC hôte (VirtualBox)</text>
+<rect x="60" y="120" width="250" height="80" rx="6" fill="#fff" stroke="#7c3aed"/>
+<text x="185.0" y="146.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight='bold'>PC hôte</text>
+<text x="185.0" y="165.0" font-size="12.5" text-anchor="middle" fill="#0f172a">192.168.56.1</text>
+<text x="185.0" y="184.0" font-size="12.5" text-anchor="middle" fill="#0f172a">poste client et administration</text>
+<rect x="60" y="265" width="1040" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8"/><text x="580" y="287" font-size="14" text-anchor="middle" fill="#1d4ed8" font-weight="bold">Réseau clients (réseau privé hôte) 192.168.56.0/24</text>
+<rect x="60" y="515" width="1040" height="34" rx="6" fill="#dcfce7" stroke="#15803d"/><text x="580" y="537" font-size="14" text-anchor="middle" fill="#15803d" font-weight="bold">Réseau privé des serveurs (réseau interne sts-prive) 10.10.50.0/24</text>
+<rect x="200" y="360" width="280" height="95" rx="6" fill="#fff" stroke="#1d4ed8"/>
+<text x="340.0" y="393.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight='bold'>sts-nas</text>
+<text x="340.0" y="412.5" font-size="12.5" text-anchor="middle" fill="#0f172a">192.168.56.10 et 10.10.50.10</text>
+<text x="340.0" y="431.5" font-size="12.5" text-anchor="middle" fill="#0f172a">1 cœur, 1 Go, carte NAT en sortie</text>
+<rect x="690" y="360" width="280" height="95" rx="6" fill="#fff" stroke="#15803d"/>
+<text x="830.0" y="393.5" font-size="14" text-anchor="middle" fill="#0f172a" font-weight='bold'>sts-sauv</text>
+<text x="830.0" y="412.5" font-size="12.5" text-anchor="middle" fill="#0f172a">192.168.56.20 et 10.10.50.20</text>
+<text x="830.0" y="431.5" font-size="12.5" text-anchor="middle" fill="#0f172a">1 cœur, 1 Go, carte NAT en sortie</text>
+<polyline points="185,200 185,263" fill="none" stroke="#334155" stroke-width="2"  marker-end="url(#fn)"/>
+<polyline points="340,299 340,358" fill="none" stroke="#1d4ed8" stroke-width="2"  marker-end="url(#fb)"/>
+<text x="352" y="322" font-size="12.5" fill="#1d4ed8" text-anchor="start">TCP 445 : tous les clients</text>
+<text x="352" y="339" font-size="12.5" fill="#1d4ed8" text-anchor="start">TCP 22 : poste d&#x27;administration</text>
+<polyline points="830,299 830,358" fill="none" stroke="#1d4ed8" stroke-width="2"  marker-end="url(#fb)"/>
+<text x="842" y="322" font-size="12.5" fill="#1d4ed8" text-anchor="start">TCP 22 : poste d&#x27;administration</text>
+<text x="842" y="339" font-size="12.5" fill="#1d4ed8" text-anchor="start">(seul port ouvert)</text>
+<polyline points="250,455 250,513" fill="none" stroke="#334155" stroke-width="2"  marker-end="url(#fn)"/>
+<text x="262" y="490" font-size="12.5" fill="#334155" text-anchor="start">TCP 514 vers sts-sauv : journaux</text>
+<polyline points="740,455 740,513" fill="none" stroke="#15803d" stroke-width="2"  marker-end="url(#fv)"/>
+<text x="752" y="490" font-size="12.5" fill="#15803d" text-anchor="start">TCP 22 vers sts-nas : réplication</text>
+<text x="60" y="572" font-size="12.5" fill="#475569">La carte NAT de chaque VM sert seulement à télécharger les paquets. Pare-feu ufw : tout ce qui n&#x27;est pas indiqué est refusé en entrée.</text></svg>

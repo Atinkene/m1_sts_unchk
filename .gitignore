@@ -1,0 +1,5 @@
+secrets.env
+cles/
+resultats/*
+!resultats/.gitkeep
+__pycache__/

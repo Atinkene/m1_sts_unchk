@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Renvoie une copie vers le NAS, dans coffre/restauration. Usage : sts-restaurer [snapshot]
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+snap="${1:-$(zfs list -H -t snapshot -d 1 -o name -s creation sauvegarde/hopital | tail -1 | cut -d@ -f2)}"
+echo "restauration de $snap"
+zfs send -Rw "sauvegarde/hopital@$snap" |
+  ssh -i /root/.ssh/replication -o BatchMode=yes replic@10.10.50.10 restaurer

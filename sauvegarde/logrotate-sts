@@ -1,0 +1,12 @@
+/var/log/sts/nas.log {
+  daily
+  # au moins six mois de journaux (loi senegalaise 2026-20, article 7)
+  rotate 190
+  compress
+  delaycompress
+  missingok
+  create 0640 syslog adm
+  postrotate
+    /usr/lib/rsyslog/rsyslog-rotate
+  endscript
+}

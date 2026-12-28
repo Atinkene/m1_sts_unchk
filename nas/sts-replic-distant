@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Seule commande que le serveur de sauvegarde peut executer sur le NAS (cle SSH restreinte).
+# Verbes : snapshot | envoyer <snap> [base] | confirmer <snap> | restaurer
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+read -r verbe a b reste <<<"${SSH_ORIGINAL_COMMAND:-}" || true
+[ -z "${reste:-}" ] || { echo "trop d'arguments" >&2; exit 2; }
+valide() { [[ "$1" =~ ^auto-[0-9]{8}-[0-9]{6}$ ]] || { echo "nom de snapshot refuse" >&2; exit 2; }; }
+case "${verbe:-}" in
+  snapshot)  /usr/local/sbin/sts-snapshot ;;
+  envoyer)   valide "$a"
+             # -w : les blocs partent chiffres, la sauvegarde ne recoit jamais la cle
+             if [ -n "${b:-}" ]; then valide "$b"; exec zfs send -Rw -I "@$b" "coffre/hopital@$a"
+             else exec zfs send -Rw "coffre/hopital@$a"; fi ;;
+  confirmer) valide "$a"; echo "$a" > /var/lib/sts/derniere-replication; logger -t sts-replication "copie=$a" ;;
+  restaurer) # n'ecrase jamais la production : la copie arrive a cote
+             zfs list coffre/restauration >/dev/null 2>&1 && { echo "coffre/restauration existe deja" >&2; exit 3; }
+             exec zfs receive -u -o readonly=on -o mountpoint=/coffre/restauration coffre/restauration ;;
+  *)         echo "commande refusee" >&2; logger -t sts-replication "commande refusee : ${verbe:-vide}"; exit 2 ;;
+esac
